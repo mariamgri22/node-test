@@ -15,13 +15,9 @@ export type OrderProduct = {
     product_id: number;
 };
 
-/**
- * Order data access layer for database operations.
- */
+
 export class OrderStore {
-    /**
-     * Retrieves all orders from database.
-     */
+ 
     async index(): Promise<Order[]> {
         try {
             const conn = await client.connect();
@@ -34,9 +30,6 @@ export class OrderStore {
         }
     }
 
-    /**
-     * Retrieves single order by ID from database.
-     */
     async show(id: string): Promise<Order> {
         try {
             const conn = await client.connect();
@@ -49,9 +42,7 @@ export class OrderStore {
         }
     }
 
-    /**
-     * Creates new order in database and returns created order.
-     */
+   
     async create(o: Order): Promise<Order> {
         try {
             const conn = await client.connect();
@@ -68,9 +59,7 @@ export class OrderStore {
         }
     }
 
-    /**
-     * Retrieves order with all associated products and their details.
-     */
+  
     async showWithProducts(id: string): Promise<Order & { products?: Array<{ product_id: number; quantity: number; name: string; price: number }> }> {
         try {
             const conn = await client.connect();
@@ -103,9 +92,7 @@ export class OrderStore {
         }
     }
 
-    /**
-     * Adds product to existing order with specified quantity.
-     */
+
     async addProduct(op: OrderProduct): Promise<OrderProduct> {
         try {
             const conn = await client.connect();
@@ -128,9 +115,7 @@ export class OrderStore {
         }
     }
 
-    /**
-     * Retrieves current active order for specific user.
-     */
+ 
     async currentByUser(user_id: string): Promise<Order> {
         try {
             const conn = await client.connect();
@@ -152,9 +137,7 @@ export class OrderStore {
         }
     }
 
-    /**
-     * Retrieves all completed orders for specific user.
-     */
+
     async completedByUser(user_id: string): Promise<Order[]> {
         try {
             const conn = await client.connect();

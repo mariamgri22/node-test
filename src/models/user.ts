@@ -10,9 +10,7 @@ export type User = {
 };
 
 export class UserStore {
-    /**
-     * Retrieves all users from database without passwords.
-     */
+ 
     async index(): Promise<User[]> {
         try {
             const conn = await client.connect();
@@ -25,9 +23,7 @@ export class UserStore {
         }
     }
 
-    /**
-     * Retrieves single user by ID without password.
-     */
+  
     async show(id: string): Promise<User> {
         try {
             const conn = await client.connect();
@@ -46,9 +42,6 @@ export class UserStore {
         }
     }
 
-    /**
-     * Creates new user with hashed password and returns user data.
-     */
     async create(u: User): Promise<User> {
         try {
             const conn = await client.connect();
@@ -75,9 +68,7 @@ export class UserStore {
         }
     }
 
-    /**
-     * Authenticates user by comparing password with stored hash. harcer unem, check neeed
-     */
+  
     async authenticate(
         first_name: string,
         password: string

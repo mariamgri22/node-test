@@ -7,9 +7,6 @@ export type Product = {
     category?: string;
 };
 
-/**
- * Product data access layer for database operations.
- */
 export class ProductStore {
    //all
     async index(): Promise<Product[]> {
@@ -37,9 +34,7 @@ export class ProductStore {
         }
     }
 
-    /**
-     * Creates new product in database and returns created product.
-     */
+  
     async create(p: Product): Promise<Product> {
         try {
             const conn = await client.connect();
